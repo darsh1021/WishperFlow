@@ -1,0 +1,17 @@
+{
+  "name": "bolo-rx-backend",
+  "version": "1.0.0",
+  "description": "Bolo-Rx voice prescription backend API service",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "mongoose": "^9.13.1",
+    "multer": "^1.4.5-lts.1"
+  }
+}

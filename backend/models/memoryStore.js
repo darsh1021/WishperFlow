@@ -1,0 +1,187 @@
+import { SEED_DOCTORS } from '../config/doctors.js';
+
+// In-memory multi-tenant data store
+export const doctors = [...SEED_DOCTORS];
+
+export const patients = [
+  {
+    id: 'pat-deshmukh-1',
+    doctorId: 'dr-deshmukh',
+    initials: 'RP',
+    name: 'Ramesh Patil',
+    phone: '+91 98230 11223',
+    whatsappStatus: 'Shared',
+    lastSharedAt: '24 Nov 2026, 09:42 AM',
+    age: '58 yrs',
+    meta: '58 yrs · Last visit 24 Nov 2026',
+    lastVisitDate: '24 Nov 2026',
+    bp: '138/86',
+    sugar: '148',
+    lastMeds: [
+      { name: 'Metformin', dose: '500mg', how: 'Twice daily' },
+      { name: 'Amlodipine', dose: '5mg', how: 'Once daily' }
+    ]
+  },
+  {
+    id: 'pat-deshmukh-2',
+    doctorId: 'dr-deshmukh',
+    initials: 'SJ',
+    name: 'Sunita Jadhav',
+    phone: '+91 98225 44556',
+    whatsappStatus: 'Not Shared',
+    lastSharedAt: null,
+    age: '49 yrs',
+    meta: '49 yrs · Last visit 22 Nov 2026',
+    lastVisitDate: '22 Nov 2026',
+    bp: '124/80',
+    sugar: '112',
+    lastMeds: [
+      { name: 'Telmisartan', dose: '40mg', how: 'Once daily' }
+    ]
+  },
+  {
+    id: 'pat-kulkarni-1',
+    doctorId: 'dr-kulkarni',
+    initials: 'AP',
+    name: 'Anjali Pawar',
+    phone: '+91 98901 77889',
+    whatsappStatus: 'Shared',
+    lastSharedAt: '25 Nov 2026, 11:25 AM',
+    age: '29 yrs',
+    meta: '29 yrs · Last visit 25 Nov 2026',
+    lastVisitDate: '25 Nov 2026',
+    bp: '116/76',
+    sugar: '98',
+    lastMeds: [
+      { name: 'Folic Acid', dose: '5mg', how: 'Once daily' },
+      { name: 'Ferrous Ascorbate', dose: '100mg', how: 'Once daily' }
+    ]
+  },
+  {
+    id: 'pat-joshi-1',
+    doctorId: 'dr-joshi',
+    initials: 'MK',
+    name: 'Mahesh Kulkarni',
+    phone: '+91 97650 33445',
+    whatsappStatus: 'Not Shared',
+    lastSharedAt: null,
+    age: '64 yrs',
+    meta: '64 yrs · Last visit 26 Nov 2026',
+    lastVisitDate: '26 Nov 2026',
+    bp: '144/90',
+    sugar: '132',
+    lastMeds: [
+      { name: 'Atorvastatin', dose: '20mg', how: 'Once daily' },
+      { name: 'Ecosprin', dose: '75mg', how: 'Once daily' }
+    ]
+  }
+];
+
+export const prescriptions = [];
+
+export const recordings = [
+  {
+    id: 'rec-deshmukh-1',
+    doctorId: 'dr-deshmukh',
+    doctorName: 'Dr. Anand Deshmukh',
+    createdAt: '2026-11-24T09:30:00.000Z',
+    timestampFormatted: '09:30 AM',
+    dateFormatted: '24 Nov 2026',
+    language: 'mr',
+    durationSec: 28,
+    durationFormatted: '0:28',
+    sizeBytes: 0,
+    filename: 'ramesh_patil_consult.webm',
+    hasAudioFile: false,
+    audioUrl: null,
+    rawTranscript: 'रमेश पाटील, वय ५८ वर्षे. बीपी १३८/८६, शुगर १४८. मेटफॉर्मिन ५०० मिलीग्राम दिवसातून दोनदा आणि अमलोडिपीन ५ मिलीग्राम रोज सकाळी.',
+    patientName: 'Ramesh Patil',
+    patientInitials: 'RP',
+    bp: '138/86',
+    sugar: '148',
+    medicinesCount: 2,
+    status: 'Confirmed',
+    parsed: {
+      patientName: 'Ramesh Patil',
+      initials: 'RP',
+      age: '58 yrs',
+      date: '24 Nov 2026',
+      bp: '138/86',
+      sugar: '148',
+      medicines: [
+        { num: 1, name: 'Metformin', dose: '500mg', howOften: 'Twice daily', when: 'After food', forHowLong: '30 days' },
+        { num: 2, name: 'Amlodipine', dose: '5mg', howOften: 'Once daily', when: 'Before food', forHowLong: '30 days' }
+      ]
+    }
+  },
+  {
+    id: 'rec-kulkarni-1',
+    doctorId: 'dr-kulkarni',
+    doctorName: 'Dr. Priya Kulkarni',
+    createdAt: '2026-11-25T11:15:00.000Z',
+    timestampFormatted: '11:15 AM',
+    dateFormatted: '25 Nov 2026',
+    language: 'mr',
+    durationSec: 22,
+    durationFormatted: '0:22',
+    sizeBytes: 0,
+    filename: 'anjali_pawar_anc.webm',
+    hasAudioFile: false,
+    audioUrl: null,
+    rawTranscript: 'अंजली पवार, वय २९ वर्षे. बीपी ११६/७६. फॉलिक अॅसिड ५ मिलीग्राम आणि आयर्न टॅबलेट रोज एकदा जेवणानंतर.',
+    patientName: 'Anjali Pawar',
+    patientInitials: 'AP',
+    bp: '116/76',
+    sugar: '98',
+    medicinesCount: 2,
+    status: 'Confirmed',
+    parsed: {
+      patientName: 'Anjali Pawar',
+      initials: 'AP',
+      age: '29 yrs',
+      date: '25 Nov 2026',
+      bp: '116/76',
+      sugar: '98',
+      medicines: [
+        { num: 1, name: 'Folic Acid', dose: '5mg', howOften: 'Once daily', when: 'After food', forHowLong: '30 days' },
+        { num: 2, name: 'Ferrous Ascorbate', dose: '100mg', howOften: 'Once daily', when: 'After food', forHowLong: '30 days' }
+      ]
+    }
+  },
+  {
+    id: 'rec-joshi-1',
+    doctorId: 'dr-joshi',
+    doctorName: 'Dr. Rajesh Joshi',
+    createdAt: '2026-11-26T10:05:00.000Z',
+    timestampFormatted: '10:05 AM',
+    dateFormatted: '26 Nov 2026',
+    language: 'hi',
+    durationSec: 31,
+    durationFormatted: '0:31',
+    sizeBytes: 0,
+    filename: 'mahesh_kulkarni_cardio.webm',
+    hasAudioFile: false,
+    audioUrl: null,
+    rawTranscript: 'महेश कुलकर्णी, उम्र ६४ साल. बीपी १४४/९०, शुगर १३२. एटोरवास्टेटिन २० एमजी रात को सोते समय और इकोस्प्रिन ७५ एमजी रोज सुबह.',
+    patientName: 'Mahesh Kulkarni',
+    patientInitials: 'MK',
+    bp: '144/90',
+    sugar: '132',
+    medicinesCount: 2,
+    status: 'Processed',
+    parsed: {
+      patientName: 'Mahesh Kulkarni',
+      initials: 'MK',
+      age: '64 yrs',
+      date: '26 Nov 2026',
+      bp: '144/90',
+      sugar: '132',
+      medicines: [
+        { num: 1, name: 'Atorvastatin', dose: '20mg', howOften: 'Once daily', when: 'At bedtime', forHowLong: '30 days' },
+        { num: 2, name: 'Ecosprin', dose: '75mg', howOften: 'Once daily', when: 'After food', forHowLong: '30 days' }
+      ]
+    }
+  }
+];
+
+export const audioBlobs = new Map(); // recordingId -> { buffer, mimeType, filename }
