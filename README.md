@@ -70,11 +70,19 @@ The application renders a clean desktop doctor platform without any dummy data t
 
 ### Method 1: Using Docker Compose (Recommended)
 
-Run both the frontend (served via Nginx) and the backend API containerized:
+Run both the frontend (served via Nginx), backend API, and MongoDB:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
+
+The backend reads `GROQ_API_KEY` from `backend/.env` for audio transcription. If setting up a fresh checkout, create that file from the example and add your key before starting:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Once `backend/.env` is configured, start the whole app with the single `docker compose up --build` command above. Stop it with `Ctrl+C`; run `docker compose down` to remove the containers.
 
 - **Frontend Application**: [http://localhost:3000](http://localhost:3000) or [http://localhost](http://localhost)
 - **Backend API**: [http://localhost:5000](http://localhost:5000)
