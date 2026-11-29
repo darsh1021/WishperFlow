@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { INITIAL_PRESCRIPTION, INITIAL_PATIENTS } from '../data/mockData';
 import { UI_TRANSLATIONS } from '../data/translations';
+import { apiUrl } from '../services/api';
 
 const PrescriptionContext = createContext(null);
 
@@ -95,7 +96,7 @@ export function PrescriptionProvider({ children }) {
     setAuthLoading(true);
     setAuthError('');
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password })
@@ -131,7 +132,7 @@ export function PrescriptionProvider({ children }) {
     setAuthLoading(true);
     setAuthError('');
     try {
-      const res = await fetch('/api/auth/signup', {
+      const res = await fetch(apiUrl('/api/auth/signup'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -189,7 +190,7 @@ export function PrescriptionProvider({ children }) {
     if (!currentDoctor) return;
     try {
       const token = localStorage.getItem('bolorx_token');
-      const res = await fetch(`/api/doctors/${currentDoctor.id}`, {
+      const res = await fetch(apiUrl(`/api/doctors/${currentDoctor.id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -219,7 +220,7 @@ export function PrescriptionProvider({ children }) {
   const fetchDoctorPatients = async (docId) => {
     try {
       const token = localStorage.getItem('bolorx_token');
-      const res = await fetch(`/api/doctors/${docId}/patients`, {
+      const res = await fetch(apiUrl(`/api/doctors/${docId}/patients`), {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -238,7 +239,7 @@ export function PrescriptionProvider({ children }) {
   const fetchDoctorRecordings = async (docId) => {
     try {
       const token = localStorage.getItem('bolorx_token');
-      const res = await fetch(`/api/doctors/${docId}/recordings`, {
+      const res = await fetch(apiUrl(`/api/doctors/${docId}/recordings`), {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (res.ok) {
@@ -303,7 +304,7 @@ export function PrescriptionProvider({ children }) {
     }
     try {
       const token = localStorage.getItem('bolorx_token');
-      await fetch(`/api/doctors/${currentDoctor?.id}/recordings/${recordingId}`, {
+      await fetch(apiUrl(`/api/doctors/${currentDoctor?.id}/recordings/${recordingId}`), {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -467,7 +468,7 @@ export function PrescriptionProvider({ children }) {
     let savedPatient = null;
     try {
       const token = localStorage.getItem('bolorx_token');
-      const res = await fetch('/api/prescriptions', {
+      const res = await fetch(apiUrl('/api/prescriptions'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -553,7 +554,7 @@ export function PrescriptionProvider({ children }) {
     if (patientId) {
       try {
         const token = localStorage.getItem('bolorx_token');
-        await fetch(`/api/patients/${patientId}`, {
+        await fetch(apiUrl(`/api/patients/${patientId}`), {
           method: 'PATCH',
           headers: {
             'Content-Type': 'application/json',

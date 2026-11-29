@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { usePrescription } from '../context/PrescriptionContext';
 import { LANGUAGES } from '../data/mockData';
 import { MicIcon } from './Icons';
+import { apiUrl } from '../services/api';
 
 export default function DoctorAuthPortal() {
   const { login, signup, authError, authLoading, language, setLanguage, t, showToast } = usePrescription();
@@ -25,7 +26,7 @@ export default function DoctorAuthPortal() {
   const [localError, setLocalError] = useState('');
 
   useEffect(() => {
-    fetch('/api/auth/seed-accounts')
+    fetch(apiUrl('/api/auth/seed-accounts'))
       .then((r) => r.json())
       .then((d) => { if (d.success) setSeedAccounts(d.data || d.accounts || []); })
       .catch(() => {});

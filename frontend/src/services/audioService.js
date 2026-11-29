@@ -1,5 +1,6 @@
 // Audio Recording, Compression, File Upload, and Offline Resilience Service
 import { parseClinicalTranscript } from './clientClinicalParser';
+import { apiUrl } from './api';
 
 const OFFLINE_QUEUE_KEY = 'bolo_rx_offline_audio_queue';
 
@@ -148,13 +149,13 @@ export async function uploadAudioForTranscription(
 
   try {
     // Call backend API endpoint (proxied to backend in both dev & Docker production)
-    const apiUrl = '/api/audio/transcribe';
+    const transcriptionUrl = apiUrl('/api/audio/transcribe');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000); // 20s timeout for poor connections
 
     if (onProgress) onProgress('transcribing');
 
-    const response = await fetch(apiUrl, {
+    const response = await fetch(transcriptionUrl, {
       method: 'POST',
       body: formData,
       signal: controller.signal
